@@ -9,7 +9,7 @@
 <polli-connect budget="1" expiry="7" label="Sign in with Pollinations"></polli-connect>
 <form id="ask"><label for="question">What are you deciding?</label><textarea id="question" required maxlength="2000" placeholder="How should I approach a difficult decision?"></textarea><button id="submit">Ask the circle</button></form>
 <p id="status" role="status" aria-live="polite"></p><section id="answers" aria-live="polite"></section>
-<p>General perspectives, not professional advice. Your approved Pollinations balance pays for requests. Disconnect at any time.</p>
+<p>General perspectives, not professional advice. Your approved Pollinations balance pays for requests. Disconnect at any time.</p><footer><a href="https://pollinations.ai/?ref=badge"><img width="150" alt="Made with pollinations.ai" src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg"></a></footer>
 <script>
 const connect=document.querySelector('polli-connect'),form=document.querySelector('#ask'),button=document.querySelector('#submit'),status=document.querySelector('#status'),answers=document.querySelector('#answers');
 const voices=[['The Optimist','Look for opportunities, upside and practical first steps.'],['The Skeptic','Identify risks, assumptions and what could go wrong.'],['The Pragmatist','Balance both perspectives and suggest a small reversible next step.']];

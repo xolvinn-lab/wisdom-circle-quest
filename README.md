@@ -7,3 +7,5 @@ Open the deployed site or serve this folder with `python -m http.server 8000`. C
 
 ## Safety and verification
 Responses are general information, not professional advice. User input is rendered as text, not HTML. The connection widget stores the scoped key in session storage. Verify a live login and all three responses on the deployed HTTPS origin before submitting.
+
+[![Made with pollinations.ai](https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg)](https://pollinations.ai/?ref=badge)
