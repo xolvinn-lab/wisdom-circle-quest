@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wisdom Circle — three perspectives</title>
+<script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"></script>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#11141c;color:#f5f2eb}body{max-width:760px;margin:auto;padding:24px}h1{font-size:clamp(2rem,7vw,3.8rem);margin-bottom:0}p{line-height:1.6;color:#b9bfce}textarea{box-sizing:border-box;width:100%;min-height:110px;background:#1d2330;color:inherit;border:1px solid #596278;border-radius:12px;padding:14px;font:inherit}button{background:#d8b8ff;color:#21152e;border:0;border-radius:12px;padding:14px 22px;font:inherit;font-weight:bold;cursor:pointer;margin:12px 0}button:disabled{opacity:.5}article{background:#1d2330;border:1px solid #343c4e;border-radius:16px;padding:18px;margin:12px 0;white-space:pre-wrap;line-height:1.55}h2{font-size:1.1rem;margin:0 0 10px;color:#d8b8ff}#status{min-height:1.5em}a{color:#d8b8ff}
+</style>
+<h1>Wisdom Circle</h1><p>One question. Three independent perspectives. Your decision.</p>
+<polli-connect budget="1" expiry="7" label="Sign in with Pollinations"></polli-connect>
+<form id="ask"><label for="question">What are you deciding?</label><textarea id="question" required maxlength="2000" placeholder="How should I approach a difficult decision?"></textarea><button id="submit">Ask the circle</button></form>
+<p id="status" role="status" aria-live="polite"></p><section id="answers" aria-live="polite"></section>
+<p>General perspectives, not professional advice. Your approved Pollinations balance pays for requests. Disconnect at any time.</p>
+<script>
+const connect=document.querySelector('polli-connect'),form=document.querySelector('#ask'),button=document.querySelector('#submit'),status=document.querySelector('#status'),answers=document.querySelector('#answers');
+const voices=[['The Optimist','Look for opportunities, upside and practical first steps.'],['The Skeptic','Identify risks, assumptions and what could go wrong.'],['The Pragmatist','Balance both perspectives and suggest a small reversible next step.']];
+function card(name,content){const a=document.createElement('article'),h=document.createElement('h2'),p=document.createElement('div');h.textContent=name;p.textContent=content;a.append(h,p);answers.append(a);return p}
+async function answer(key,question,role){const r=await fetch('https://gen.pollinations.ai/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-5.4-nano',messages:[{role:'system',content:role+' Be concise, independent and honest about uncertainty. Do not impersonate a licensed professional.'},{role:'user',content:question}],max_tokens:250})});if(!r.ok)throw Error('Request failed ('+r.status+'). Check your balance or connection.');const j=await r.json();return j.choices[0].message.content}
+form.addEventListener('submit',async e=>{e.preventDefault();const key=connect.apiKey;if(!key){status.textContent='Connect your Pollinations account first.';return}const q=document.querySelector('#question').value.trim();if(!q)return;button.disabled=true;answers.replaceChildren();status.textContent='The circle is thinking…';const results=await Promise.allSettled(voices.map(async ([name,role])=>({name,text:await answer(key,q,role)})));let count=0;results.forEach((r,i)=>{if(r.status==='fulfilled'){card(r.value.name,r.value.text);count++}else card(voices[i][0],r.reason.message)});status.textContent=count?count+' perspectives received. Compare them before deciding.':'No answers received. You can try again.';button.disabled=false});
+</script></html>
